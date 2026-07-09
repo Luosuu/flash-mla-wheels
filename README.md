@@ -10,17 +10,18 @@ Wheels are published as GitHub Release assets instead of being committed to this
 | --- | --- | --- | --- | --- | --- | --- |
 | 1.0.0+9241ae3 | 3.11, 3.12 | 2.11.0+cu130 | 13.0 | 13.1 | sm_90a, sm_100f | Linux x86_64 |
 | 1.0.0+9241ae3 | 3.11, 3.12 | 2.11.0+cu130 | 13.0 | 13.0 | sm_90a, sm_100f | Linux AArch64 |
+| 1.0.0+9241ae3 | 3.11, 3.12 | 2.12.0+cu130 | 13.0 | 13.0 | sm_90a, sm_100f | Linux AArch64 |
 
 ## Install
 
-Download the wheel matching your Python version from the latest release, then install it with pip:
+Download the wheel matching your platform, Python, and PyTorch version from [GitHub Releases](https://github.com/Luosuu/flash-mla-wheels/releases), then install it with pip:
 
 ```bash
 # x86_64, Python 3.11
 python -m pip install ./flash_mla-1.0.0+9241ae3-1torch211cu130cuda131sm90asm100f-cp311-cp311-linux_x86_64.whl
 
-# AArch64, Python 3.11
-python -m pip install ./flash_mla-1.0.0+9241ae3-1torch211cu130cuda130sm90asm100f-cp311-cp311-linux_aarch64.whl
+# AArch64, Python 3.11, PyTorch 2.12
+python -m pip install ./flash_mla-1.0.0+9241ae3-1torch212cu130cuda130sm90asm100f-cp311-cp311-linux_aarch64.whl
 ```
 
 Use the `linux_aarch64` wheel on AArch64 and the `cp312` wheel for Python 3.12.
@@ -50,4 +51,4 @@ Common environment variables:
 | `NVCC_THREADS` | `4` | Threads passed to nvcc. |
 | `MAX_JOBS` | `$(nproc)` | Parallel build jobs. |
 
-The script automatically selects CUDA's `x86_64-linux` or `sbsa-linux` target headers based on the host architecture. The generated wheel receives an extra build tag such as `1torch211cu130cuda130sm90asm100f`, making the relevant PyTorch, CUDA, and GPU architecture combination visible in the filename. Tagged wheels accumulate in `dist`, so the script can be run once per Python environment to build a release matrix.
+The script automatically selects CUDA's `x86_64-linux` or `sbsa-linux` target headers based on the host architecture. The generated wheel receives an extra build tag such as `1torch212cu130cuda130sm90asm100f`, making the relevant PyTorch, CUDA, and GPU architecture combination visible in the filename. Tagged wheels accumulate in `dist`, while intermediate extension objects are cleaned on every run so builds cannot accidentally reuse objects compiled against a different PyTorch environment.
