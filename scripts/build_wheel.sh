@@ -77,7 +77,7 @@ BUILD_TAG="1${TORCH_CUDA_TAG}${NVCC_TAG}${GPU_ARCH_TAG}"
 
 mkdir -p "${DIST_DIR}"
 RAW_DIST_DIR="${WORK_DIR}/dist"
-rm -rf "${RAW_DIST_DIR}"
+rm -rf "${WORK_DIR}/build" "${WORK_DIR}/flash_mla.egg-info" "${RAW_DIST_DIR}"
 
 (
     cd "${WORK_DIR}"
